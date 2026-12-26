@@ -16,19 +16,7 @@ This server enables AI assistants like Claude, Cursor, and other MCP-compatible 
 
 ## Installation
 
-### Via npx (Recommended)
-
-```bash
-npx bugsink-mcp
-```
-
-### Global Install
-
-```bash
-npm install -g bugsink-mcp
-```
-
-### From Source
+This server is not published on npm. The npm package `bugsink-mcp` is a different project by another author.
 
 ```bash
 git clone https://github.com/j-shelfwood/bugsink-mcp.git
@@ -65,8 +53,8 @@ Add to your Claude Desktop configuration (`~/.claude/claude_desktop_config.json`
 {
   "mcpServers": {
     "bugsink": {
-      "command": "npx",
-      "args": ["bugsink-mcp"],
+      "command": "node",
+      "args": ["/absolute/path/to/bugsink-mcp/dist/index.js"],
       "env": {
         "BUGSINK_URL": "https://your-bugsink-instance.com",
         "BUGSINK_TOKEN": "your-api-token"
@@ -79,7 +67,7 @@ Add to your Claude Desktop configuration (`~/.claude/claude_desktop_config.json`
 ### Claude Code CLI
 
 ```bash
-claude mcp add bugsink -- npx bugsink-mcp
+claude mcp add bugsink -- node /absolute/path/to/bugsink-mcp/dist/index.js
 ```
 
 Then set environment variables in your shell or `.env` file.
@@ -92,8 +80,8 @@ Add to your Cursor MCP settings:
 {
   "mcpServers": {
     "bugsink": {
-      "command": "npx",
-      "args": ["bugsink-mcp"],
+      "command": "node",
+      "args": ["/absolute/path/to/bugsink-mcp/dist/index.js"],
       "env": {
         "BUGSINK_URL": "https://your-bugsink-instance.com",
         "BUGSINK_TOKEN": "your-api-token"
